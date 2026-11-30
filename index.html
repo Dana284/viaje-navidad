@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navidad & NFL 2026 · Costa este</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --pine:#0f2e25;--pine2:#174a3b;--holly:#1f6b4f;--berry:#b3263a;--berry2:#8e1b2c;
+  --gold:#d6a84a;--gold2:#f1d48c;--cream:#fbf6ec;--paper:#fffdf8;--ink:#1d2a26;--muted:#69756e;--line:#eadfca;
+  --r:20px;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 30px -12px rgba(15,46,37,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(rgba(214,168,74,.10) 1px,transparent 1.5px);background-size:22px 22px}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 6px;color:var(--pine)}
+h3{margin:0 0 6px;color:var(--pine)}
+a{color:var(--holly)}
+button{font:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 6% 110px;
+  background:radial-gradient(900px 420px at 85% -10%,rgba(214,168,74,.28),transparent 60%),
+             radial-gradient(700px 400px at 0% 110%,rgba(179,38,58,.35),transparent 60%),
+             linear-gradient(160deg,var(--pine) 0,#0a1f19 75%)}
+.hero .kicker{display:inline-flex;gap:10px;align-items:center;font-weight:600;letter-spacing:.18em;font-size:12px;text-transform:uppercase;color:var(--gold2)}
+.hero h1{font-size:clamp(44px,7.5vw,96px);line-height:.98;margin:16px 0 14px;font-weight:800}
+.hero h1 em{font-style:italic;color:var(--gold2);font-weight:500}
+.hero p.cities{margin:0;font-size:18px;opacity:.85}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;max-width:1200px;margin:auto}
+.countdown{background:rgba(255,255,255,.07);border:1px solid rgba(241,212,140,.35);border-radius:var(--r);padding:20px;backdrop-filter:blur(6px)}
+.countdown small{display:block;color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600;margin-bottom:10px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 4px}
+.cd b{display:block;font:700 clamp(26px,3vw,38px)/1 Fraunces,serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.cd-note{margin-top:10px;font-size:13px;opacity:.8}
+.lights{position:absolute;left:-2%;right:-2%;bottom:34px;height:46px;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:tw 2.4s infinite ease-in-out}
+.bulb:nth-child(3n){animation-delay:.8s}.bulb:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;background:var(--cream);
+  -webkit-mask:radial-gradient(18px 16px at 18px 0,transparent 98%,#000) 0 0/36px 100%;mask:radial-gradient(18px 16px at 18px 0,transparent 98%,#000) 0 0/36px 100%}
+
+/* ---------- NAV ---------- */
+nav.top{position:sticky;top:0;z-index:40;background:rgba(251,246,236,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:auto;display:flex;gap:6px;align-items:center;padding:10px 4%;overflow-x:auto;scrollbar-width:none}
+nav.top a,.chip{white-space:nowrap;text-decoration:none;color:var(--pine);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+nav.top a:hover{background:#efe6d3}
+.chip{margin-left:auto;background:var(--pine);color:#fff;border:0}
+.chip[aria-pressed=false]{background:#e6dcc7;color:var(--pine)}
+
+main{max-width:1200px;margin:auto;padding:28px 4% 60px}
+section.block{margin:34px 0 46px;scroll-margin-top:70px}
+.eyebrow{color:var(--berry);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"✦";color:var(--gold)}
+.lede{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--berry);color:#fff;border:0;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--berry2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.btn.ghost:hover{background:var(--pine);color:#fff}
+.muted{color:var(--muted)}
+
+/* ---------- OVERVIEW ---------- */
+.overview{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+#omap{height:420px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.city{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;min-height:200px;text-align:left;color:#fff;
+  background:linear-gradient(135deg,var(--pine2),var(--pine));background-size:cover;background-position:center;box-shadow:var(--shadow);transition:transform .2s}
+.city:hover{transform:translateY(-3px)}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,31,25,.88))}
+.city div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.city b{font:700 20px/1.1 Fraunces,serif;display:block}
+.city span{font-size:13px;opacity:.85}
+.city .badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--gold);color:var(--pine);font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+
+/* ---------- ADVENT DOORS ---------- */
+.doors{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:18px 0 22px}
+.door{position:relative;border:1.5px solid var(--gold);background:var(--paper);border-radius:16px;padding:12px 6px 10px;text-align:center;color:var(--pine);transition:all .2s;overflow:hidden}
+.door::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%);background:rgba(179,38,58,.12)}
+.door .ic{font-size:20px;display:block;position:relative}
+.door b{display:block;font:800 30px/1 Fraunces,serif;position:relative}
+.door small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);position:relative}
+.door:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.door[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.door[aria-selected=true]::before{background:rgba(241,212,140,.35)}
+.door[aria-selected=true] small{color:#ffe3e6}
+
+.daywrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mapcol{position:sticky;top:72px}
+#dmap{height:calc(100vh - 160px);min-height:420px;max-height:720px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.mapcap{font-size:12px;color:var(--muted);margin-top:8px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dhero{position:relative;min-height:260px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,var(--holly),var(--pine));background-size:cover;background-position:center}
+.dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,25,.15),rgba(10,31,25,.9))}
+.dhero .txt{position:absolute;left:24px;right:24px;bottom:20px;z-index:1}
+.dhero .tag{display:inline-block;background:var(--gold);color:var(--pine);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.dhero h3{color:#fff;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:10px 0 4px}
+.dhero .night{font-size:14px;opacity:.9}
+.dbody{padding:20px 22px 22px}
+.tip{display:flex;gap:10px;background:#fbf0dc;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:69px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.tl li{position:relative}
+.tl .row{width:100%;display:grid;grid-template-columns:58px 22px 1fr auto;gap:0 8px;align-items:center;text-align:left;background:none;border:0;padding:7px 6px;border-radius:12px;color:inherit}
+.tl .row.go:hover{background:#f4ecdc}
+.tl .t{font-weight:700;color:var(--holly);font-variant-numeric:tabular-nums;font-size:15px}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--gold);justify-self:center;z-index:1}
+.tl .go .dot{background:var(--berry);border-color:var(--berry);box-shadow:0 0 0 4px rgba(179,38,58,.15)}
+.tl .lbl{font-size:15px}
+.tl .go .lbl{font-weight:600}
+.tl .go .lbl small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.tl .th{width:52px;height:40px;border-radius:10px;background:#eadfca center/cover;opacity:.95}
+.tl .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pine);color:#fff;font-size:11px;font-weight:700;margin-right:6px;vertical-align:1px}
+.dactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.dactions .sp{flex:1}
+.pager{background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;color:var(--pine)}
+.pager:hover{border-color:var(--pine)}
+
+/* leaflet bits */
+.pin{background:none;border:0}
+.pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--berry);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pin span i{transform:rotate(45deg);font-style:normal;color:#fff;font-weight:700;font-size:13px}
+.cityPin span{display:inline-block;white-space:nowrap;background:var(--pine);color:#fff;font:700 13px Inter,sans-serif;padding:6px 10px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+.leaflet-popup-content-wrapper{border-radius:16px;padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:240px!important}
+.pop .pimg{height:140px;background:#eadfca center/cover}
+.pop .pt{padding:10px 14px 12px}
+.pop b{font:700 16px Fraunces,serif;color:var(--pine);display:block}
+.pop small{color:var(--muted);display:block;margin:2px 0 6px}
+.pop a{font-weight:600;font-size:13px}
+
+/* ---------- RESERVAS ---------- */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pass{position:relative;padding:18px 20px;overflow:hidden}
+.pass::before,.pass::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--cream);border:1px solid var(--line);transform:translateY(-50%)}
+.pass::before{left:-12px}.pass::after{right:-12px}
+.pass .route{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.pass .route b{font:800 34px/1 Fraunces,serif;color:var(--pine)}
+.pass .route i{flex:1;border-top:2px dashed var(--gold);margin:0 12px;position:relative}
+.pass .route i::after{content:"✈";position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:var(--paper);padding:0 6px;color:var(--berry);font-style:normal}
+.pass .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.pass .meta b{color:var(--ink);font-size:15px}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--berry)}
+.pending{background:repeating-linear-gradient(-45deg,#fff8ea 0 12px,#fdf1d9 12px 24px)}
+.trains{width:100%;border-collapse:separate;border-spacing:0 8px}
+.trains td{background:var(--paper);padding:12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trains td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;font-weight:700;color:var(--berry)}
+.trains td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0;text-align:right;font:700 18px Fraunces,serif;color:var(--pine)}
+.trains .arrow{color:var(--gold);margin:0 8px}
+.trains th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 14px}
+.trains th:last-child{text-align:right}
+
+/* ---------- CHECKLIST & BUDGET ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pad{padding:22px}
+.prog{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--holly) calc(var(--p)*1%),#eadfca 0)}
+.ring b{width:58px;height:58px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:700 18px Fraunces,serif;color:var(--pine)}
+.check{display:flex;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px dashed var(--line);cursor:pointer;border-radius:10px}
+.check:hover{background:#f7efdf}
+.check input{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--gold);border-radius:7px;display:grid;place-items:center;cursor:pointer;margin:0}
+.check input:checked{background:var(--holly);border-color:var(--holly)}
+.check input:checked::after{content:"✓";color:#fff;font-weight:700;font-size:14px}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.brow{display:grid;grid-template-columns:120px 1fr 92px;gap:12px;align-items:center;padding:8px 0}
+.brow label{font-weight:600;font-size:14px}
+.bar{height:10px;border-radius:999px;background:#efe6d3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--berry),var(--gold));transition:width .3s}
+.brow input,.rate input{width:100%;padding:7px 8px;border:1.5px solid var(--line);border-radius:10px;font:600 15px Inter,sans-serif;text-align:right;background:#fff}
+.total{display:flex;justify-content:space-between;align-items:end;margin-top:14px;padding-top:14px;border-top:2px solid var(--pine)}
+.total b{font:800 34px/1 Fraunces,serif;color:var(--pine)}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+.rate input{width:80px}
+
+.notes{background:linear-gradient(160deg,var(--pine),#0a1f19);color:#f3eee3;padding:26px;border-radius:var(--r);position:relative;overflow:hidden}
+.notes h2{color:#fff}
+.notes ul{margin:8px 0 18px;padding-left:20px}
+.notes li{margin:4px 0}
+.notes .btn{background:var(--gold);color:var(--pine)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
+
+@media (max-width:900px){
+  .hero-grid,.overview,.daywrap,.two{grid-template-columns:1fr}
+  .doors{grid-template-columns:repeat(4,1fr)}
+  .mapcol{position:static}
+  #dmap{height:380px;min-height:0}
+  .brow{grid-template-columns:100px 1fr 80px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  #snow,nav.top,.doors,.mapcol,#omap,.chip,.btn,.pager,.lights,.countdown,.th{display:none!important}
+  body{background:#fff}
+  .hero{background:#fff;color:var(--pine);padding:10px 0}
+  .hero h1 em,.hero .kicker{color:var(--berry)}
+  .hero::after{display:none}
+  .daywrap,.overview,.two{display:block}
+  .panel{display:block!important;break-inside:avoid;margin-bottom:14px}
+  .dhero{min-height:0;background:none!important;color:var(--pine)}
+  .dhero::after{display:none}.dhero .txt{position:static;padding:10px 0}.dhero h3{color:var(--pine)}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">🎄 22 — 29 diciembre 2026 · Padre e hija</div>
+      <h1>Navidad &amp; NFL<br><em>en la costa este</em></h1>
+      <p class="cities">Philadelphia · Nueva York · Baltimore · Washington D. C.</p>
+    </div>
+    <div class="countdown" aria-live="polite">
+      <small>Despegue AM608 · MEX → PHL</small>
+      <div class="cd" id="cd">
+        <div><b id="cdD">–</b><span>días</span></div>
+        <div><b id="cdH">–</b><span>horas</span></div>
+        <div><b id="cdM">–</b><span>min</span></div>
+        <div><b id="cdS">–</b><span>seg</span></div>
+      </div>
+      <div class="cd-note" id="cdNote">Martes 22 de diciembre, 13:50 hora de CDMX</div>
+    </div>
+  </div>
+  <div class="lights" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none" id="lightsSvg"></svg>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="#vistazo">Mapa</a><a href="#agenda">Agenda</a><a href="#reservas">Reservas</a>
+  <a href="#pendientes">Checklist</a><a href="#presupuesto">Presupuesto</a><a href="#notas">Notas</a>
+  <button class="chip" id="snowBtn" aria-pressed="true">❄ Nieve</button>
+</div></nav>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="block" id="vistazo">
+    <div class="eyebrow">El viaje de un vistazo</div>
+    <h2>Cuatro ciudades, una base</h2>
+    <p class="lede">7 noches ya reservadas en Philadelphia y una noche adicional en Manhattan (25–26). Las maletas grandes se quedan en Philadelphia. Toca una ciudad para ver su día.</p>
+    <div class="overview">
+      <div id="omap" role="region" aria-label="Mapa del corredor ferroviario"></div>
+      <div class="cities" id="cityCards"></div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="block" id="agenda">
+    <div class="eyebrow">Calendario de adviento</div>
+    <h2>Agenda diaria</h2>
+    <p class="lede">Abre una puerta para ver el día. Toca cualquier parada marcada en rojo para ubicarla en el mapa con su foto.</p>
+    <div class="doors" id="doors" role="tablist" aria-label="Días del viaje"></div>
+    <div class="daywrap">
+      <div id="panels"></div>
+      <div class="mapcol">
+        <div id="dmap" role="region" aria-label="Mapa del día"></div>
+        <div class="mapcap">Mapa orientativo: las líneas unen paradas en orden, no son rutas de transporte verificadas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="block" id="reservas">
+    <div class="eyebrow">Reservaciones y transporte</div>
+    <h2>Boletos y hoteles</h2>
+    <div class="res">
+      <div class="card pass">
+        <div class="ptitle"><span>Ida · AM608</span><span>22 dic.</span></div>
+        <div class="route"><b>MEX</b><i></i><b>PHL</b></div>
+        <div class="meta"><span>Salida<br><b>13:50</b></span><span style="text-align:right">Llegada<br><b>19:34</b></span></div>
+      </div>
+      <div class="card pass">
+        <div class="ptitle"><span>Regreso · AM609</span><span>29 dic.</span></div>
+        <div class="route"><b>PHL</b><i></i><b>MEX</b></div>
+        <div class="meta"><span>Salida<br><b>09:04</b></span><span style="text-align:right">Llegada<br><b>13:40</b></span></div>
+      </div>
+      <div class="card pad">
+        <div class="ptitle"><span>🏨 Hotel base</span><span>7 noches</span></div>
+        <h3 style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Wyndham%20Philadelphia%20Historic%20District%20400%20Arch%20Street" target="_blank" rel="noopener">Wyndham Philadelphia Historic District</a></h3>
+        <p class="muted" style="margin:0;font-size:14px">400 Arch Street · Check-in 22 dic. 16:00 · Check-out 29 dic. 11:00 · Una cama King. Equipaje documentado no incluido en vuelos. Asistencia Oro vigente 22–29 dic.</p>
+      </div>
+      <div class="card pad pending">
+        <div class="ptitle"><span>🗽 Hotel NYC</span><span>Pendiente</span></div>
+        <h3 style="margin-top:8px">Midtown / Bryant Park</h3>
+        <p class="muted" style="margin:0;font-size:14px">Dos adultos, una noche (25–26), idealmente dos camas y guarda equipaje.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">🚆 Trenes por comprar</h3>
+    <table class="trains">
+      <thead><tr><th>Fecha</th><th>Ruta</th><th>Salida objetivo</th></tr></thead>
+      <tbody id="trainRows"></tbody>
+    </table>
+    <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a class="btn" href="https://www.amtrak.com/" target="_blank" rel="noopener">Reservar en Amtrak ↗</a>
+      <span class="muted" style="font-size:13px">PHL = 30th Street Station · NYP = Moynihan Train Hall · BAL = Baltimore Penn Station · WAS = Union Station</span>
+    </p>
+  </section>
+
+  <!-- CHECKLIST + BUDGET -->
+  <div class="two">
+    <section class="block card pad" id="pendientes">
+      <div class="eyebrow">Antes de viajar</div>
+      <h2>Checklist</h2>
+      <div class="prog"><div class="ring" id="ring"><b id="ringTxt">0/9</b></div><div class="muted" id="progTxt">Vamos empezando.</div></div>
+      <div id="checks"></div>
+    </section>
+
+    <section class="block card pad" id="presupuesto">
+      <div class="eyebrow">2 personas · USD</div>
+      <h2>Presupuesto adicional</h2>
+      <p class="muted" style="font-size:14px;margin-top:0">Estimación editable; no incluye reservas ya pagadas ni compras personales.</p>
+      <div id="budget"></div>
+      <div class="total"><span class="muted">Total estimado</span><b>US$<span id="total">1,700</span></b></div>
+      <div class="rate">≈ <b id="mxn" style="color:var(--ink)">—</b> MXN a un tipo de cambio de <input id="rate" type="number" step="0.1" min="0" value="18.0" aria-label="Tipo de cambio"> (ajústalo al del día)</div>
+    </section>
+  </div>
+
+  <!-- NOTES -->
+  <section class="block notes" id="notas">
+    <h2>✦ Notas importantes</h2>
+    <ul>
+      <li>Los vuelos y el hotel base provienen de los vouchers compartidos.</li>
+      <li>Los horarios de trenes, partidos y actividades son objetivos de planificación; confirmar antes de reservar.</li>
+      <li>El 25 de diciembre puede haber cierres.</li>
+      <li>Casa Blanca: visita exterior prevista.</li>
+      <li>El 28 regresar temprano por el vuelo del 29.</li>
+      <li>Los mapas son de orientación, no rutas de transporte verificadas.</li>
+    </ul>
+    <button class="btn" onclick="window.print()">🖨 Imprimir / guardar PDF</button>
+  </section>
+</main>
+<footer>Fotos cargadas desde Wikipedia / Wikimedia Commons (toca una foto en el mapa para ver su fuente). Mapas © OpenStreetMap · © CARTO. Requiere internet.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ================= DATA ================= */
+const P={
+  phl:{n:'Aeropuerto de Philadelphia (PHL)',ll:[39.8744,-75.2424],w:'Philadelphia_International_Airport',q:'Philadelphia International Airport'},
+  hotel:{n:'Wyndham Philadelphia Historic District',ll:[39.9530,-75.1470],w:'Old_City,_Philadelphia',q:'Wyndham Philadelphia Historic District 400 Arch Street'},
+  indhall:{n:'Independence Hall',ll:[39.9489,-75.1500],w:'Independence_Hall',q:'Independence Hall'},
+  libbell:{n:'Liberty Bell',ll:[39.9496,-75.1503],w:'Liberty_Bell',q:'Liberty Bell'},
+  elfreth:{n:'Elfreth’s Alley',ll:[39.9527,-75.1425],w:"Elfreth's_Alley",q:'Elfreth’s Alley'},
+  rtm:{n:'Reading Terminal Market',ll:[39.9533,-75.1590],w:'Reading_Terminal_Market',q:'Reading Terminal Market'},
+  pma:{n:'Rocky Steps · Museo de Arte',ll:[39.9656,-75.1810],w:'Rocky_Steps',q:'Philadelphia Museum of Art'},
+  ritt:{n:'Rittenhouse Square',ll:[39.9496,-75.1718],w:'Rittenhouse_Square',q:'Rittenhouse Square'},
+  love:{n:'Christmas Village · LOVE Park',ll:[39.9541,-75.1653],w:'LOVE_Park',q:'LOVE Park'},
+  linc:{n:'Lincoln Financial Field',ll:[39.9008,-75.1675],w:'Lincoln_Financial_Field',q:'Lincoln Financial Field'},
+  moynihan:{n:'Moynihan Train Hall',ll:[40.7527,-73.9977],w:'Moynihan_Train_Hall',q:'Moynihan Train Hall'},
+  cpark:{n:'Central Park',ll:[40.7648,-73.9741],w:'Central_Park',q:'Central Park South'},
+  fifth:{n:'Quinta Avenida',ll:[40.7616,-73.9746],w:'Fifth_Avenue',q:'Fifth Avenue New York'},
+  stpat:{n:'Catedral de San Patricio',ll:[40.7585,-73.9760],w:"St._Patrick's_Cathedral_(Manhattan)",q:'St Patrick’s Cathedral New York'},
+  totr:{n:'Top of the Rock',ll:[40.7593,-73.9794],w:'30_Rockefeller_Plaza',q:'Top of the Rock'},
+  rock:{n:'Rockefeller Center',ll:[40.7587,-73.9787],w:'Rockefeller_Center_Christmas_Tree',q:'Rockefeller Center'},
+  times:{n:'Times Square',ll:[40.7580,-73.9855],w:'Times_Square',q:'Times Square'},
+  dumbo:{n:'DUMBO',ll:[40.7033,-73.9894],w:'Dumbo,_Brooklyn',q:'DUMBO Brooklyn'},
+  bbridge:{n:'Brooklyn Bridge',ll:[40.7061,-73.9969],w:'Brooklyn_Bridge',q:'Brooklyn Bridge'},
+  m911:{n:'Memorial 9/11 y Oculus',ll:[40.7115,-74.0134],w:'National_September_11_Memorial_&_Museum',q:'9/11 Memorial'},
+  wallst:{n:'Wall Street',ll:[40.7069,-74.0113],w:'Wall_Street',q:'Wall Street'},
+  soho:{n:'SoHo',ll:[40.7233,-74.0030],w:'SoHo,_Manhattan',q:'SoHo Manhattan'},
+  gct:{n:'Grand Central',ll:[40.7527,-73.9772],w:'Grand_Central_Terminal',q:'Grand Central Terminal'},
+  bryant:{n:'Bryant Park',ll:[40.7536,-73.9832],w:'Bryant_Park',q:'Bryant Park'},
+  balpenn:{n:'Baltimore Penn Station',ll:[39.3075,-76.6158],w:'Baltimore_Penn_Station',q:'Baltimore Penn Station'},
+  inner:{n:'Inner Harbor',ll:[39.2856,-76.6122],w:'Inner_Harbor',q:'Inner Harbor Baltimore'},
+  mtbank:{n:'M&T Bank Stadium',ll:[39.2780,-76.6227],w:'M&T_Bank_Stadium',q:'M&T Bank Stadium'},
+  union:{n:'Union Station',ll:[38.8973,-77.0063],w:'Union_Station_(Washington,_D.C.)',q:'Washington Union Station'},
+  capitol:{n:'Capitolio',ll:[38.8899,-77.0091],w:'United_States_Capitol',q:'US Capitol'},
+  loc:{n:'Library of Congress',ll:[38.8887,-77.0047],w:'Library_of_Congress',q:'Library of Congress'},
+  nmnh:{n:'Museo de Historia Natural',ll:[38.8913,-77.0261],w:'National_Museum_of_Natural_History',q:'National Museum of Natural History Washington'},
+  wh:{n:'Casa Blanca (exterior)',ll:[38.8977,-77.0365],w:'White_House',q:'White House'},
+  wamon:{n:'Washington Monument',ll:[38.8895,-77.0353],w:'Washington_Monument',q:'Washington Monument'},
+  ww2:{n:'World War II Memorial',ll:[38.8894,-77.0405],w:'National_World_War_II_Memorial',q:'World War II Memorial'},
+  lincoln:{n:'Lincoln Memorial',ll:[38.8893,-77.0502],w:'Lincoln_Memorial',q:'Lincoln Memorial'}
+};
+
+const DAYS=[
+ {id:'d22',n:22,dow:'Martes',city:'Philadelphia',ic:'🛬',title:'Llegada a Estados Unidos',hero:'Philadelphia',night:'Philadelphia',
+  stops:['phl','hotel'],
+  items:[['19:34','Aterrizaje en PHL','phl'],['21:00','Traslado al hotel'],['22:00','Check-in y cena ligera','hotel']]},
+ {id:'d23',n:23,dow:'Miércoles',city:'Philadelphia',ic:'🔔',title:'Historia y Navidad',hero:'Independence_Hall',night:'Philadelphia',
+  stops:['indhall','libbell','elfreth','rtm','pma','ritt','love'],
+  items:[['08:30','Desayuno'],['09:30','Independence Hall y Liberty Bell','indhall'],['10:45','Old City y Elfreth’s Alley','elfreth'],['12:00','Reading Terminal Market','rtm'],['14:30','Rocky Steps','pma'],['16:00','Rittenhouse Square','ritt'],['17:00','Christmas Village y LOVE Park','love'],['19:30','Cena']]},
+ {id:'d24',n:24,dow:'Jueves',city:'Philadelphia',ic:'🏈',title:'Eagles vs. Texans',hero:'Lincoln_Financial_Field',night:'Philadelphia',
+  tip:'Nochebuena en el estadio: lleva ropa térmica y revisa la política de bolsas antes de salir.',
+  stops:['hotel','linc'],
+  items:[['09:30','Desayuno'],['12:00','Souvenirs'],['13:30','Comida'],['14:30','Descanso y ropa térmica'],['15:30','Salida al estadio','hotel'],['16:30','Tailgating','linc'],['18:30','Entrada'],['20:15','Partido','linc'],['00:00','Regreso aproximado']]},
+ {id:'d25',n:25,dow:'Viernes',city:'Nueva York',ic:'🎄',title:'Navidad en Manhattan',hero:'Rockefeller_Center_Christmas_Tree',night:'Manhattan',
+  tip:'El 25 puede haber cierres u horarios reducidos: confirma Top of the Rock y la cena con anticipación.',
+  stops:['moynihan','cpark','fifth','stpat','totr','rock','times'],
+  items:[['08:00','Desayuno y mochila'],['09:00','Tren a Nueva York'],['10:30','Llegada','moynihan'],['11:00','Dejar mochila en hotel'],['11:30','Central Park','cpark'],['13:00','Quinta Avenida','fifth'],['14:30','Catedral de San Patricio','stpat'],['15:30','Check-in'],['16:15','Top of the Rock','totr'],['18:00','Rockefeller Center','rock'],['19:30','Cena navideña'],['21:00','Times Square','times']]},
+ {id:'d26',n:26,dow:'Sábado',city:'Nueva York',ic:'🌉',title:'Brooklyn y Downtown',hero:'Brooklyn_Bridge',night:'Philadelphia',
+  stops:['dumbo','bbridge','m911','wallst','soho','gct','bryant','moynihan'],
+  items:[['08:00','Desayuno y check-out'],['09:30','DUMBO','dumbo'],['10:30','Brooklyn Bridge','bbridge'],['11:30','Memorial 9/11 y Oculus','m911'],['12:30','Wall Street','wallst'],['13:30','Comida'],['14:30','SoHo','soho'],['16:30','Grand Central','gct'],['17:15','Bryant Park','bryant'],['18:30','Recoger mochila'],['19:30','Tren a Philadelphia','moynihan'],['21:30','Hotel']]},
+ {id:'d27',n:27,dow:'Domingo',city:'Baltimore',ic:'🏈',title:'Ravens vs. Browns',hero:'M&T_Bank_Stadium',night:'Philadelphia',
+  stops:['balpenn','inner','mtbank'],
+  items:[['06:45','Desayuno'],['07:30','Tren'],['09:00','Llegada','balpenn'],['09:30','Inner Harbor','inner'],['11:00','Estadio','mtbank'],['13:00','Partido','mtbank'],['16:30','Salida estimada'],['17:00','Cena'],['19:00','Tren de regreso','balpenn'],['20:30','Llegada']]},
+ {id:'d28',n:28,dow:'Lunes',city:'Washington D. C.',ic:'🏛️',title:'Monumentos y museos',hero:'United_States_Capitol',night:'Philadelphia',
+  tip:'Regresar temprano: al día siguiente el despertador suena a las 04:30.',
+  stops:['union','capitol','loc','nmnh','wh','wamon','ww2','lincoln'],
+  items:[['06:00','Salida del hotel'],['06:45','Tren'],['08:45','Union Station','union'],['09:00','Capitolio y Library of Congress','capitol'],['10:30','National Mall'],['11:00','Museo de Historia Natural','nmnh'],['13:00','Comida'],['14:00','Casa Blanca exterior','wh'],['15:00','Washington Monument','wamon'],['15:45','World War II Memorial','ww2'],['16:30','Lincoln Memorial','lincoln'],['17:30','Traslado a la estación'],['18:30','Tren','union'],['21:00','Preparar maletas']]},
+ {id:'d29',n:29,dow:'Martes',city:'Philadelphia',ic:'✈️',title:'Regreso a México',hero:'Philadelphia_International_Airport',night:'Regreso a México',
+  stops:['hotel','phl'],
+  items:[['04:30','Levantarse'],['05:00','Check-out','hotel'],['05:15','Uber'],['06:00','Aeropuerto','phl'],['09:04','Vuelo AM609','phl'],['13:40','Llegada a CDMX']]}
+];
+
+const CITIES=[
+ {k:'Nueva York',ll:[40.7506,-73.9935],w:'Rockefeller_Center_Christmas_Tree',d:'d25',when:'25–26 dic.',badge:'1 noche'},
+ {k:'Philadelphia',ll:[39.9557,-75.1820],w:'Independence_Hall',d:'d23',when:'Base · 22–29 dic.',badge:'Base'},
+ {k:'Baltimore',ll:[39.3075,-76.6158],w:'M&T_Bank_Stadium',d:'d27',when:'27 dic.',badge:'NFL'},
+ {k:'Washington',ll:[38.8973,-77.0063],w:'Lincoln_Memorial',d:'d28',when:'28 dic.',badge:'Día'}
+];
+
+const TRAINS=[['25 dic.','PHL','NYP','09:00'],['26 dic.','NYP','PHL','19:30'],['27 dic.','PHL','BAL','07:30'],['27 dic.','BAL','PHL','19:00'],['28 dic.','PHL','WAS','06:45'],['28 dic.','WAS','PHL','18:30']];
+
+const CHECKS=['Hotel Manhattan 25–26','Comprar seis trayectos Amtrak','Reservar Top of the Rock','Reservar cena de Navidad','Consultar tour del Capitolio','Confirmar horarios NFL y política de bolsas','Revisar equipaje Aeroméxico','Descargar boletos y mapas offline','Confirmar horarios festivos y clima'];
+
+const BUDGET=[['Hotel NYC',300],['Trenes',400],['Comidas',700],['Atracciones',150],['Transporte local',150]];
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gdir=list=>'https://www.google.com/maps/dir/'+list.map(k=>encodeURIComponent(P[k].q)).join('/');
+
+/* Wikipedia images (loaded at runtime) */
+const cache={};
+function wiki(title){
+  if(!cache[title]) cache[title]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))
+    .then(r=>r.ok?r.json():null).then(j=>{
+      if(!j) return null;
+      const t=j.thumbnail&&j.thumbnail.source, o=j.originalimage&&j.originalimage.source;
+      return {t,o,url:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page};
+    }).catch(()=>null);
+  return cache[title];
+}
+function bg(el,title,w){
+  if(!el||!title||el.dataset.loaded) return;
+  el.dataset.loaded=1;
+  wiki(title).then(i=>{
+    if(!i||(!i.t&&!i.o)) return;
+    const im=new Image(), want=i.t?i.t.replace(/\/\d+px-/,'/'+(w||960)+'px-'):i.o;
+    im.onload=()=>{el.style.backgroundImage='url("'+im.src+'")'};
+    im.onerror=()=>{const next=(im.src!==i.t&&i.t)?i.t:(im.src!==i.o?i.o:null); if(next) im.src=next};
+    im.src=want;
+    if(i.url&&el.tagName==='A') el.href=i.url;
+  });
+}
+
+/* ================= COUNTDOWN ================= */
+const target=new Date('2026-12-22T13:50:00-06:00');
+function tick(){
+  const ms=target-new Date();
+  if(ms<=0){$('#cd').innerHTML='<div style="grid-column:1/-1"><b>¡Buen viaje! ✈️</b></div>';$('#cdNote').textContent='Feliz Navidad 🎄';return}
+  const s=Math.floor(ms/1000);
+  $('#cdD').textContent=Math.floor(s/86400);
+  $('#cdH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+  $('#cdM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');
+  $('#cdS').textContent=String(s%60).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+/* lights */
+(function(){
+  const cols=['#e8354d','#f1d48c','#3fbf7f','#5aa9ff','#ffffff'];let h='<path d="M0 8 Q 75 34 150 8 T 300 8 T 450 8 T 600 8 T 750 8 T 900 8 T 1050 8 T 1200 8" stroke="#2c4a3f" stroke-width="2" fill="none"/>';
+  for(let i=0;i<32;i++){const x=i*37.5+18,y=8+Math.abs(Math.sin((x/150)*Math.PI))*14;const c=cols[i%cols.length];
+    h+=`<g class="bulb"><circle cx="${x}" cy="${y+10}" r="6" fill="${c}"/><circle cx="${x}" cy="${y+10}" r="12" fill="${c}" opacity=".25"/></g>`}
+  $('#lightsSvg').innerHTML=h;
+})();
+
+/* ================= SNOW ================= */
+(function(){
+  const c=$('#snow'),x=c.getContext('2d');let W,H,flakes=[],on=store.get('nfl26-snow')!=='0',raf;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) on=false;
+  const btn=$('#snowBtn');
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+  function make(){flakes=Array.from({length:Math.min(110,Math.round(W/12))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.7+.3,d:Math.random()*Math.PI*2}))}
+  function draw(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    for(const f of flakes){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+    raf=requestAnimationFrame(draw)}
+  function set(v){on=v;btn.setAttribute('aria-pressed',v);store.set('nfl26-snow',v?'1':'0');cancelAnimationFrame(raf);x.clearRect(0,0,W,H);if(v)draw()}
+  size();make();addEventListener('resize',()=>{size();make()});
+  btn.onclick=()=>set(!on);set(on);
+})();
+
+/* ================= MAPS ================= */
+let omap,dmap,layer,markers={};
+function tiles(){return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:'abcd',maxZoom:19})}
+function popup(k){const p=P[k];return `<div class="pop"><a class="pimg" target="_blank" rel="noopener" title="Foto: Wikipedia"></a><div class="pt"><b>${p.n}</b><small>Toca la foto para ver la fuente</small><a href="${gq(p.q)}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div></div>`}
+function initMaps(){
+  if(!window.L){['#omap','#dmap'].forEach(s=>$(s).innerHTML='<div style="padding:30px" class="muted">No se pudo cargar el mapa (¿sin conexión?). Usa los botones de Google Maps.</div>');return}
+  omap=L.map('omap',{scrollWheelZoom:false,zoomControl:true});tiles().addTo(omap);
+  const line=CITIES.map(c=>c.ll);
+  L.polyline(line,{color:'#b3263a',weight:4,dashArray:'2 10',lineCap:'round'}).addTo(omap);
+  CITIES.forEach(c=>{L.marker(c.ll,{icon:L.divIcon({className:'cityPin',html:`<span>${c.k}</span>`,iconSize:[0,0]})}).addTo(omap).on('click',()=>show(c.d,true))});
+  omap.fitBounds(L.latLngBounds(line).pad(.15));
+  dmap=L.map('dmap',{scrollWheelZoom:false});tiles().addTo(dmap);layer=L.layerGroup().addTo(dmap);
+}
+function drawDay(d){
+  if(!dmap) return;
+  layer.clearLayers();markers={};
+  const pts=d.stops.map(k=>P[k].ll);
+  L.polyline(pts,{color:'#b3263a',weight:3,opacity:.8,dashArray:'6 8'}).addTo(layer);
+  d.stops.forEach((k,i)=>{
+    const m=L.marker(P[k].ll,{icon:L.divIcon({className:'pin',html:`<span><i>${i+1}</i></span>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-30]})}).bindPopup(popup(k),{maxWidth:240,minWidth:240});
+    m.on('popupopen',e=>bg(e.popup.getElement().querySelector('.pimg'),P[k].w,500));
+    m.addTo(layer);markers[k]=m;
+  });
+  dmap.invalidateSize();
+  dmap.fitBounds(L.latLngBounds(pts).pad(.3),{maxZoom:15});
+}
+function focus(k){
+  const m=markers[k];if(!m) return;
+  if(innerWidth<900) $('#dmap').scrollIntoView({behavior:'smooth',block:'center'});
+  dmap.flyTo(P[k].ll,16,{duration:.8});setTimeout(()=>m.openPopup(),650);
+}
+
+/* ================= BUILD UI ================= */
+$('#cityCards').innerHTML=CITIES.map(c=>`<button class="city" data-d="${c.d}" data-w="${c.w}"><span class="badge">${c.badge}</span><div><b>${c.k}</b><span>${c.when}</span></div></button>`).join('');
+document.querySelectorAll('.city').forEach(b=>{bg(b,b.dataset.w,500);b.onclick=()=>show(b.dataset.d,true)});
+
+$('#doors').innerHTML=DAYS.map(d=>`<button class="door" role="tab" data-id="${d.id}" aria-selected="false" aria-controls="${d.id}"><span class="ic">${d.ic}</span><b>${d.n}</b><small>${d.dow.slice(0,3)} · ${d.city.split(' ')[0]}</small></button>`).join('');
+document.querySelectorAll('.door').forEach(b=>b.onclick=()=>show(b.dataset.id));
+
+$('#panels').innerHTML=DAYS.map((d,i)=>{
+  const idx={};d.stops.forEach((k,j)=>idx[k]=j+1);
+  const rows=d.items.map(([t,l,k])=>k
+    ?`<li><button class="row go" data-k="${k}"><span class="t">${t}</span><span class="dot"></span><span class="lbl"><span class="num">${idx[k]}</span>${l}<small>${P[k].n} · ver en mapa</small></span><span class="th" data-w="${P[k].w}"></span></button></li>`
+    :`<li><div class="row"><span class="t">${t}</span><span class="dot"></span><span class="lbl">${l}</span><span></span></div></li>`).join('');
+  const prev=DAYS[i-1],next=DAYS[i+1];
+  return `<article class="panel card" id="${d.id}" role="tabpanel">
+    <div class="dhero" data-w="${d.hero}"><div class="txt"><span class="tag">${d.dow} ${d.n} dic. · ${d.city}</span><h3>${d.title}</h3><div class="night">🌙 Noche: ${d.night}</div></div></div>
+    <div class="dbody">
+      ${d.tip?`<div class="tip"><span>💡</span><span>${d.tip}</span></div>`:''}
+      <ul class="tl">${rows}</ul>
+      <div class="dactions">
+        <a class="btn" href="${gdir(d.stops)}" target="_blank" rel="noopener">Recorrido en Google Maps ↗</a>
+        <span class="sp"></span>
+        ${prev?`<button class="pager" data-go="${prev.id}">← ${prev.n}</button>`:''}
+        ${next?`<button class="pager" data-go="${next.id}">${next.n} →</button>`:''}
+      </div>
+    </div></article>`}).join('');
+document.querySelectorAll('.row.go').forEach(b=>b.onclick=()=>focus(b.dataset.k));
+document.querySelectorAll('.pager').forEach(b=>b.onclick=()=>show(b.dataset.go,true));
+
+function show(id,scroll){
+  const d=DAYS.find(x=>x.id===id)||DAYS[0];
+  document.querySelectorAll('.door').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===d.id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===d.id));
+  const p=document.getElementById(d.id);
+  bg(p.querySelector('.dhero'),d.hero,960);
+  p.querySelectorAll('.th').forEach(t=>bg(t,t.dataset.w,250));
+  drawDay(d);
+  try{history.replaceState(null,'','#'+d.id)}catch(e){}
+  if(scroll) $('#agenda').scrollIntoView({behavior:'smooth'});
+}
+
+/* trains */
+$('#trainRows').innerHTML=TRAINS.map(([f,a,b,t])=>`<tr><td>${f}</td><td><b>${a}</b><span class="arrow">━━ 🚆 ━━</span><b>${b}</b></td><td>${t}</td></tr>`).join('');
+
+/* checklist (same storage keys as the original) */
+$('#checks').innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" id="c${i}"><span>${c}</span></label>`).join('');
+function prog(){
+  const all=[...document.querySelectorAll('#checks input')],n=all.filter(e=>e.checked).length,pct=Math.round(n/all.length*100);
+  $('#ring').style.setProperty('--p',pct);$('#ringTxt').textContent=n+'/'+all.length;
+  $('#progTxt').textContent=n===all.length?'¡Todo listo! 🎁':n===0?'Vamos empezando.':`${pct}% listo — faltan ${all.length-n}.`;
+}
+document.querySelectorAll('#checks input').forEach(e=>{e.checked=store.get('nfl26-'+e.id)==='1';e.onchange=()=>{store.set('nfl26-'+e.id,e.checked?'1':'0');prog()}});
+prog();
+
+/* budget */
+$('#budget').innerHTML=BUDGET.map(([n,v],i)=>`<div class="brow"><label for="b${i}">${n}</label><div class="bar"><i id="bb${i}"></i></div><input class="cost" id="b${i}" type="number" min="0" step="10" value="${store.get('nfl26-b'+i)||v}"></div>`).join('');
+const savedRate=store.get('nfl26-rate');if(savedRate) $('#rate').value=savedRate;
+function sum(){
+  const vals=[...document.querySelectorAll('.cost')].map(e=>Math.max(0,Number(e.value)||0)),tot=vals.reduce((a,b)=>a+b,0),max=Math.max(...vals,1);
+  vals.forEach((v,i)=>{$('#bb'+i).style.width=(v/max*100)+'%';store.set('nfl26-b'+i,v)});
+  $('#total').textContent=tot.toLocaleString('en-US');
+  const r=Number($('#rate').value)||0;store.set('nfl26-rate',r);
+  $('#mxn').textContent=r?'$'+Math.round(tot*r).toLocaleString('es-MX'):'—';
+}
+document.querySelectorAll('.cost,#rate').forEach(e=>e.oninput=sum);sum();
+
+/* go */
+initMaps();
+show((location.hash||'').slice(1)||'d22');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(DAYS.some(d=>d.id===h))show(h)});
+</script>
+</body>
+</html>
