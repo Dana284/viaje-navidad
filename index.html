@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Navidad & NFL 2026 · Costa este</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
   --pine:#0f2e25;--pine2:#174a3b;--holly:#1f6b4f;--berry:#b3263a;--berry2:#8e1b2c;
@@ -242,8 +243,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
 
 <nav class="top"><div class="in">
   <a href="#vistazo">Mapa</a><a href="#agenda">Agenda</a><a href="#reservas">Reservas</a>
-  <a href="#pendientes">Checklist</a><a href="#presupuesto">Presupuesto</a><a href="#notas">Notas</a>
-  <button class="chip" id="snowBtn" aria-pressed="true">❄ Nieve</button>
+  <a href="#presupuesto">Presupuesto</a><a href="#notas">Notas</a>
+  <button class="chip" id="snowBtn" aria-pressed="false">❄ Nieve</button>
 </div></nav>
 
 <main>
@@ -253,7 +254,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
     <h2>Cuatro ciudades, una base</h2>
     <p class="lede">7 noches ya reservadas en Philadelphia y una noche adicional en Manhattan (25–26). Las maletas grandes se quedan en Philadelphia. Toca una ciudad para ver su día.</p>
     <div class="overview">
-      <div id="omap" role="region" aria-label="Mapa del corredor ferroviario"></div>
+      <div><div id="omap" role="region" aria-label="Mapa del corredor ferroviario">Cargando mapa…</div><a class="btn ghost" href="https://www.google.com/maps/dir/New+York/Philadelphia/Baltimore/Washington+DC/" target="_blank" rel="noopener">Ver ciudades en Google Maps ↗</a></div>
       <div class="cities" id="cityCards"></div>
     </div>
   </section>
@@ -267,7 +268,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
     <div class="daywrap">
       <div id="panels"></div>
       <div class="mapcol">
-        <div id="dmap" role="region" aria-label="Mapa del día"></div>
+        <div id="dmap" role="region" aria-label="Mapa del día">Cargando mapa…</div><a id="dayMapLink" class="btn ghost" target="_blank" rel="noopener">Abrir mapa del día ↗</a>
         <div class="mapcap">Mapa orientativo: las líneas unen paradas en orden, no son rutas de transporte verificadas.</div>
       </div>
     </div>
@@ -296,7 +297,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
       <div class="card pad pending">
         <div class="ptitle"><span>🗽 Hotel NYC</span><span>Pendiente</span></div>
         <h3 style="margin-top:8px">Midtown / Bryant Park</h3>
-        <p class="muted" style="margin:0;font-size:14px">Dos adultos, una noche (25–26), idealmente dos camas y guarda equipaje.</p>
+        <p class="muted" style="margin:0;font-size:14px">Dos adultos, una noche (25–26), idealmente dos camas y guarda equipaje.</p><div style="margin-top:14px;display:grid;gap:12px">
+<div><b>1. Hilton Garden Inn New York/West 35th Street</b><br><small>63 W 35th St · Mi favorito por ubicación y comodidad. Cerca de Macy’s, Empire State y Penn Station. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Garden+Inn+New+York%2FWest+35th+Street+63+W+35th+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.hilton.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
+<div><b>2. Courtyard by Marriott New York Manhattan/Midtown West</b><br><small>461 W 34th St · Instalaciones modernas, cerca de Penn Station y Hudson Yards. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Courtyard+by+Marriott+New+York+Manhattan%2FMidtown+West+461+W+34th+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.marriott.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
+<div><b>3. Hampton Inn Manhattan/Times Square Central</b><br><small>220 W 41st St · Camas convencionales, desayuno incluido y ubicación céntrica cerca de Times Square. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hampton+Inn+Manhattan%2FTimes+Square+Central+220+W+41st+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.hilton.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
+<small class="muted">25–26 dic. 2026 · Dos adultos · Presupuesto objetivo: $4,000–6,500 MXN por habitación, incluyendo impuestos y cargos. Tarifas y disponibilidad no confirmadas; en Navidad pueden superar el presupuesto.</small></div>
       </div>
     </div>
 
@@ -312,13 +317,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
   </section>
 
   <!-- CHECKLIST + BUDGET -->
-  <div class="two">
-    <section class="block card pad" id="pendientes">
-      <div class="eyebrow">Antes de viajar</div>
-      <h2>Checklist</h2>
-      <div class="prog"><div class="ring" id="ring"><b id="ringTxt">0/9</b></div><div class="muted" id="progTxt">Vamos empezando.</div></div>
-      <div id="checks"></div>
-    </section>
+  <div>
+
 
     <section class="block card pad" id="presupuesto">
       <div class="eyebrow">2 personas · USD</div>
@@ -338,15 +338,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
       <li>Los horarios de trenes, partidos y actividades son objetivos de planificación; confirmar antes de reservar.</li>
       <li>El 25 de diciembre puede haber cierres.</li>
       <li>Casa Blanca: visita exterior prevista.</li>
-      <li>El 28 regresar temprano por el vuelo del 29.</li>
+      <li>El 28 permanecer en Philadelphia, preparar maletas y descansar por el vuelo del 29.</li>
       <li>Los mapas son de orientación, no rutas de transporte verificadas.</li>
     </ul>
     <button class="btn" onclick="window.print()">🖨 Imprimir / guardar PDF</button>
   </section>
 </main>
-<footer>Fotos cargadas desde Wikipedia / Wikimedia Commons (toca una foto en el mapa para ver su fuente). Mapas © OpenStreetMap · © CARTO. Requiere internet.</footer>
+<footer>Fotos cargadas desde Wikipedia / Wikimedia Commons (toca una foto en el mapa para ver su fuente). Mapas © OpenStreetMap. Requiere internet.</footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
 /* ================= DATA ================= */
 const P={
@@ -358,13 +358,12 @@ const P={
   rtm:{n:'Reading Terminal Market',ll:[39.9533,-75.1590],w:'Reading_Terminal_Market',q:'Reading Terminal Market'},
   pma:{n:'Rocky Steps · Museo de Arte',ll:[39.9656,-75.1810],w:'Rocky_Steps',q:'Philadelphia Museum of Art'},
   ritt:{n:'Rittenhouse Square',ll:[39.9496,-75.1718],w:'Rittenhouse_Square',q:'Rittenhouse Square'},
-  love:{n:'Christmas Village · LOVE Park',ll:[39.9541,-75.1653],w:'LOVE_Park',q:'LOVE Park'},
+  love:{n:'LOVE Park',ll:[39.9541,-75.1653],w:'LOVE_Park',q:'LOVE Park'},
   linc:{n:'Lincoln Financial Field',ll:[39.9008,-75.1675],w:'Lincoln_Financial_Field',q:'Lincoln Financial Field'},
   moynihan:{n:'Moynihan Train Hall',ll:[40.7527,-73.9977],w:'Moynihan_Train_Hall',q:'Moynihan Train Hall'},
   cpark:{n:'Central Park',ll:[40.7648,-73.9741],w:'Central_Park',q:'Central Park South'},
   fifth:{n:'Quinta Avenida',ll:[40.7616,-73.9746],w:'Fifth_Avenue',q:'Fifth Avenue New York'},
   stpat:{n:'Catedral de San Patricio',ll:[40.7585,-73.9760],w:"St._Patrick's_Cathedral_(Manhattan)",q:'St Patrick’s Cathedral New York'},
-  totr:{n:'Top of the Rock',ll:[40.7593,-73.9794],w:'30_Rockefeller_Plaza',q:'Top of the Rock'},
   rock:{n:'Rockefeller Center',ll:[40.7587,-73.9787],w:'Rockefeller_Center_Christmas_Tree',q:'Rockefeller Center'},
   times:{n:'Times Square',ll:[40.7580,-73.9855],w:'Times_Square',q:'Times Square'},
   dumbo:{n:'DUMBO',ll:[40.7033,-73.9894],w:'Dumbo,_Brooklyn',q:'DUMBO Brooklyn'},
@@ -391,27 +390,27 @@ const DAYS=[
  {id:'d22',n:22,dow:'Martes',city:'Philadelphia',ic:'🛬',title:'Llegada a Estados Unidos',hero:'Philadelphia',night:'Philadelphia',
   stops:['phl','hotel'],
   items:[['19:34','Aterrizaje en PHL','phl'],['21:00','Traslado al hotel'],['22:00','Check-in y cena ligera','hotel']]},
- {id:'d23',n:23,dow:'Miércoles',city:'Philadelphia',ic:'🔔',title:'Historia y Navidad',hero:'Independence_Hall',night:'Philadelphia',
-  stops:['indhall','libbell','elfreth','rtm','pma','ritt','love'],
-  items:[['08:30','Desayuno'],['09:30','Independence Hall y Liberty Bell','indhall'],['10:45','Old City y Elfreth’s Alley','elfreth'],['12:00','Reading Terminal Market','rtm'],['14:30','Rocky Steps','pma'],['16:00','Rittenhouse Square','ritt'],['17:00','Christmas Village y LOVE Park','love'],['19:30','Cena']]},
+ {id:'d23',n:23,dow:'Miércoles',city:'Washington D. C.',ic:'🏛️',title:'Monumentos y museos',hero:'United_States_Capitol',night:'Philadelphia',
+  tip:'Día largo después de la llegada: confirmar trenes y descansar durante el trayecto.',
+  stops:['union','capitol','loc','nmnh','wh','wamon','ww2','lincoln'],
+  items:[['06:00','Salida del hotel'],['06:45','Tren'],['08:45','Union Station','union'],['09:00','Capitolio y Library of Congress (exteriores)','capitol'],['10:30','National Mall'],['11:00','Museo de Historia Natural','nmnh'],['13:00','Comida'],['14:00','Casa Blanca exterior','wh'],['15:00','Washington Monument','wamon'],['15:45','World War II Memorial','ww2'],['16:30','Lincoln Memorial','lincoln'],['17:30','Traslado a la estación'],['18:30','Tren','union'],['21:00','Llegada al hotel y descanso']]},
  {id:'d24',n:24,dow:'Jueves',city:'Philadelphia',ic:'🏈',title:'Eagles vs. Texans',hero:'Lincoln_Financial_Field',night:'Philadelphia',
   tip:'Nochebuena en el estadio: lleva ropa térmica y revisa la política de bolsas antes de salir.',
   stops:['hotel','linc'],
   items:[['09:30','Desayuno'],['12:00','Souvenirs'],['13:30','Comida'],['14:30','Descanso y ropa térmica'],['15:30','Salida al estadio','hotel'],['16:30','Tailgating','linc'],['18:30','Entrada'],['20:15','Partido','linc'],['00:00','Regreso aproximado']]},
  {id:'d25',n:25,dow:'Viernes',city:'Nueva York',ic:'🎄',title:'Navidad en Manhattan',hero:'Rockefeller_Center_Christmas_Tree',night:'Manhattan',
-  tip:'El 25 puede haber cierres u horarios reducidos: confirma Top of the Rock y la cena con anticipación.',
-  stops:['moynihan','cpark','fifth','stpat','totr','rock','times'],
-  items:[['08:00','Desayuno y mochila'],['09:00','Tren a Nueva York'],['10:30','Llegada','moynihan'],['11:00','Dejar mochila en hotel'],['11:30','Central Park','cpark'],['13:00','Quinta Avenida','fifth'],['14:30','Catedral de San Patricio','stpat'],['15:30','Check-in'],['16:15','Top of the Rock','totr'],['18:00','Rockefeller Center','rock'],['19:30','Cena navideña'],['21:00','Times Square','times']]},
+  tip:'El 25 puede haber cierres u horarios reducidos: confirma la cena con anticipación.',
+  stops:['moynihan','cpark','fifth','stpat','rock','times'],
+  items:[['08:00','Desayuno y mochila'],['09:00','Tren a Nueva York'],['10:30','Llegada','moynihan'],['11:00','Dejar mochila en hotel'],['11:30','Central Park','cpark'],['13:00','Quinta Avenida','fifth'],['14:30','Catedral de San Patricio','stpat'],['15:30','Check-in'],['16:15','Paseo libre por Midtown'],['18:00','Rockefeller Center','rock'],['19:30','Cena navideña'],['21:00','Times Square','times']]},
  {id:'d26',n:26,dow:'Sábado',city:'Nueva York',ic:'🌉',title:'Brooklyn y Downtown',hero:'Brooklyn_Bridge',night:'Philadelphia',
   stops:['dumbo','bbridge','m911','wallst','soho','gct','bryant','moynihan'],
   items:[['08:00','Desayuno y check-out'],['09:30','DUMBO','dumbo'],['10:30','Brooklyn Bridge','bbridge'],['11:30','Memorial 9/11 y Oculus','m911'],['12:30','Wall Street','wallst'],['13:30','Comida'],['14:30','SoHo','soho'],['16:30','Grand Central','gct'],['17:15','Bryant Park','bryant'],['18:30','Recoger mochila'],['19:30','Tren a Philadelphia','moynihan'],['21:30','Hotel']]},
  {id:'d27',n:27,dow:'Domingo',city:'Baltimore',ic:'🏈',title:'Ravens vs. Browns',hero:'M&T_Bank_Stadium',night:'Philadelphia',
   stops:['balpenn','inner','mtbank'],
   items:[['06:45','Desayuno'],['07:30','Tren'],['09:00','Llegada','balpenn'],['09:30','Inner Harbor','inner'],['11:00','Estadio','mtbank'],['13:00','Partido','mtbank'],['16:30','Salida estimada'],['17:00','Cena'],['19:00','Tren de regreso','balpenn'],['20:30','Llegada']]},
- {id:'d28',n:28,dow:'Lunes',city:'Washington D. C.',ic:'🏛️',title:'Monumentos y museos',hero:'United_States_Capitol',night:'Philadelphia',
-  tip:'Regresar temprano: al día siguiente el despertador suena a las 04:30.',
-  stops:['union','capitol','loc','nmnh','wh','wamon','ww2','lincoln'],
-  items:[['06:00','Salida del hotel'],['06:45','Tren'],['08:45','Union Station','union'],['09:00','Capitolio y Library of Congress','capitol'],['10:30','National Mall'],['11:00','Museo de Historia Natural','nmnh'],['13:00','Comida'],['14:00','Casa Blanca exterior','wh'],['15:00','Washington Monument','wamon'],['15:45','World War II Memorial','ww2'],['16:30','Lincoln Memorial','lincoln'],['17:30','Traslado a la estación'],['18:30','Tren','union'],['21:00','Preparar maletas']]},
+ {id:'d28',n:28,dow:'Lunes',city:'Philadelphia',ic:'🔔',title:'Historia y Navidad',hero:'Independence_Hall',night:'Philadelphia',
+  stops:['indhall','libbell','elfreth','rtm','pma','ritt','love'],
+  items:[['08:30','Desayuno'],['09:30','Independence Hall y Liberty Bell','indhall'],['10:45','Old City y Elfreth’s Alley','elfreth'],['12:00','Reading Terminal Market','rtm'],['14:30','Rocky Steps','pma'],['16:00','Rittenhouse Square','ritt'],['17:00','LOVE Park y paseo por Center City','love'],['19:00','Cena'],['20:00','Preparar maletas y descansar']]},
  {id:'d29',n:29,dow:'Martes',city:'Philadelphia',ic:'✈️',title:'Regreso a México',hero:'Philadelphia_International_Airport',night:'Regreso a México',
   stops:['hotel','phl'],
   items:[['04:30','Levantarse'],['05:00','Check-out','hotel'],['05:15','Uber'],['06:00','Aeropuerto','phl'],['09:04','Vuelo AM609','phl'],['13:40','Llegada a CDMX']]}
@@ -419,14 +418,14 @@ const DAYS=[
 
 const CITIES=[
  {k:'Nueva York',ll:[40.7506,-73.9935],w:'Rockefeller_Center_Christmas_Tree',d:'d25',when:'25–26 dic.',badge:'1 noche'},
- {k:'Philadelphia',ll:[39.9557,-75.1820],w:'Independence_Hall',d:'d23',when:'Base · 22–29 dic.',badge:'Base'},
+ {k:'Philadelphia',ll:[39.9557,-75.1820],w:'Independence_Hall',d:'d28',when:'Base · 22–29 dic.',badge:'Base'},
  {k:'Baltimore',ll:[39.3075,-76.6158],w:'M&T_Bank_Stadium',d:'d27',when:'27 dic.',badge:'NFL'},
- {k:'Washington',ll:[38.8973,-77.0063],w:'Lincoln_Memorial',d:'d28',when:'28 dic.',badge:'Día'}
+ {k:'Washington',ll:[38.8973,-77.0063],w:'Lincoln_Memorial',d:'d23',when:'23 dic.',badge:'Día'}
 ];
 
-const TRAINS=[['25 dic.','PHL','NYP','09:00'],['26 dic.','NYP','PHL','19:30'],['27 dic.','PHL','BAL','07:30'],['27 dic.','BAL','PHL','19:00'],['28 dic.','PHL','WAS','06:45'],['28 dic.','WAS','PHL','18:30']];
+const TRAINS=[['23 dic.','PHL','WAS','06:45'],['23 dic.','WAS','PHL','18:30'],['25 dic.','PHL','NYP','09:00'],['26 dic.','NYP','PHL','19:30'],['27 dic.','PHL','BAL','07:30'],['27 dic.','BAL','PHL','19:00']];
 
-const CHECKS=['Hotel Manhattan 25–26','Comprar seis trayectos Amtrak','Reservar Top of the Rock','Reservar cena de Navidad','Consultar tour del Capitolio','Confirmar horarios NFL y política de bolsas','Revisar equipaje Aeroméxico','Descargar boletos y mapas offline','Confirmar horarios festivos y clima'];
+
 
 const BUDGET=[['Hotel NYC',300],['Trenes',400],['Comidas',700],['Atracciones',150],['Transporte local',150]];
 
@@ -483,7 +482,7 @@ tick();setInterval(tick,1000);
 
 /* ================= SNOW ================= */
 (function(){
-  const c=$('#snow'),x=c.getContext('2d');let W,H,flakes=[],on=store.get('nfl26-snow')!=='0',raf;
+  const c=$('#snow'),x=c.getContext('2d');let W,H,flakes=[],on=store.get('nfl26-snow')==='1',raf;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) on=false;
   const btn=$('#snowBtn');
   function size(){W=c.width=innerWidth;H=c.height=innerHeight}
@@ -499,10 +498,12 @@ tick();setInterval(tick,1000);
 
 /* ================= MAPS ================= */
 let omap,dmap,layer,markers={};
-function tiles(){return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:'abcd',maxZoom:19})}
+function tiles(){return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19,referrerPolicy:"strict-origin-when-cross-origin",keepBuffer:1,updateWhenIdle:true});}
 function popup(k){const p=P[k];return `<div class="pop"><a class="pimg" target="_blank" rel="noopener" title="Foto: Wikipedia"></a><div class="pt"><b>${p.n}</b><small>Toca la foto para ver la fuente</small><a href="${gq(p.q)}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div></div>`}
 function initMaps(){
+  if(location.protocol==='file:'){['#omap','#dmap'].forEach(sel=>{const el=$(sel);el.innerHTML='<div style="padding:30px" class="muted">Los mapas requieren abrir la agenda desde su dirección HTTPS publicada. Mientras tanto, usa los enlaces de Google Maps.</div>';});return;}
   if(!window.L){['#omap','#dmap'].forEach(s=>$(s).innerHTML='<div style="padding:30px" class="muted">No se pudo cargar el mapa (¿sin conexión?). Usa los botones de Google Maps.</div>');return}
+  $('#omap').textContent='';$('#dmap').textContent='';
   omap=L.map('omap',{scrollWheelZoom:false,zoomControl:true});tiles().addTo(omap);
   const line=CITIES.map(c=>c.ll);
   L.polyline(line,{color:'#b3263a',weight:4,dashArray:'2 10',lineCap:'round'}).addTo(omap);
@@ -524,7 +525,7 @@ function drawDay(d){
   dmap.fitBounds(L.latLngBounds(pts).pad(.3),{maxZoom:15});
 }
 function focus(k){
-  const m=markers[k];if(!m) return;
+  const m=markers[k];if(!m){window.open(gq(P[k].q),'_blank','noopener');return;}
   if(innerWidth<900) $('#dmap').scrollIntoView({behavior:'smooth',block:'center'});
   dmap.flyTo(P[k].ll,16,{duration:.8});setTimeout(()=>m.openPopup(),650);
 }
@@ -564,6 +565,7 @@ function show(id,scroll){
   const p=document.getElementById(d.id);
   bg(p.querySelector('.dhero'),d.hero,960);
   p.querySelectorAll('.th').forEach(t=>bg(t,t.dataset.w,250));
+  $('#dayMapLink').href=gdir(d.stops);
   drawDay(d);
   try{history.replaceState(null,'','#'+d.id)}catch(e){}
   if(scroll) $('#agenda').scrollIntoView({behavior:'smooth'});
@@ -571,16 +573,6 @@ function show(id,scroll){
 
 /* trains */
 $('#trainRows').innerHTML=TRAINS.map(([f,a,b,t])=>`<tr><td>${f}</td><td><b>${a}</b><span class="arrow">━━ 🚆 ━━</span><b>${b}</b></td><td>${t}</td></tr>`).join('');
-
-/* checklist (same storage keys as the original) */
-$('#checks').innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" id="c${i}"><span>${c}</span></label>`).join('');
-function prog(){
-  const all=[...document.querySelectorAll('#checks input')],n=all.filter(e=>e.checked).length,pct=Math.round(n/all.length*100);
-  $('#ring').style.setProperty('--p',pct);$('#ringTxt').textContent=n+'/'+all.length;
-  $('#progTxt').textContent=n===all.length?'¡Todo listo! 🎁':n===0?'Vamos empezando.':`${pct}% listo — faltan ${all.length-n}.`;
-}
-document.querySelectorAll('#checks input').forEach(e=>{e.checked=store.get('nfl26-'+e.id)==='1';e.onchange=()=>{store.set('nfl26-'+e.id,e.checked?'1':'0');prog()}});
-prog();
 
 /* budget */
 $('#budget').innerHTML=BUDGET.map(([n,v],i)=>`<div class="brow"><label for="b${i}">${n}</label><div class="bar"><i id="bb${i}"></i></div><input class="cost" id="b${i}" type="number" min="0" step="10" value="${store.get('nfl26-b'+i)||v}"></div>`).join('');
@@ -595,8 +587,9 @@ function sum(){
 document.querySelectorAll('.cost,#rate').forEach(e=>e.oninput=sum);sum();
 
 /* go */
-initMaps();
 show((location.hash||'').slice(1)||'d22');
+function loadLeaflet(url){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;const timer=setTimeout(()=>{el.remove();reject(new Error('timeout'))},6000);el.onload=()=>{clearTimeout(timer);resolve()};el.onerror=()=>{clearTimeout(timer);reject(new Error('load'))};document.head.appendChild(el)})}
+(async()=>{try{try{await loadLeaflet('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js')}catch(e){await loadLeaflet('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')}initMaps();drawDay(DAYS.find(d=>d.id===location.hash.slice(1))||DAYS[0]);}catch(e){['#omap','#dmap'].forEach(k=>$(k).textContent='Mapa no disponible. Usa el enlace a Google Maps.')}})();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(DAYS.some(d=>d.id===h))show(h)});
 </script>
 </body>
