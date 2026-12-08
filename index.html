@@ -294,14 +294,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 4% 40px}
         <h3 style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Wyndham%20Philadelphia%20Historic%20District%20400%20Arch%20Street" target="_blank" rel="noopener">Wyndham Philadelphia Historic District</a></h3>
         <p class="muted" style="margin:0;font-size:14px">400 Arch Street · Check-in 22 dic. 16:00 · Check-out 29 dic. 11:00 · Una cama King. Equipaje documentado no incluido en vuelos. Asistencia Oro vigente 22–29 dic.</p>
       </div>
-      <div class="card pad pending">
-        <div class="ptitle"><span>🗽 Hotel NYC</span><span>Pendiente</span></div>
-        <h3 style="margin-top:8px">Midtown / Bryant Park</h3>
-        <p class="muted" style="margin:0;font-size:14px">Dos adultos, una noche (25–26), idealmente dos camas y guarda equipaje.</p><div style="margin-top:14px;display:grid;gap:12px">
-<div><b>1. Hilton Garden Inn New York/West 35th Street</b><br><small>63 W 35th St · Mi favorito por ubicación y comodidad. Cerca de Macy’s, Empire State y Penn Station. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Garden+Inn+New+York%2FWest+35th+Street+63+W+35th+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.hilton.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
-<div><b>2. Courtyard by Marriott New York Manhattan/Midtown West</b><br><small>461 W 34th St · Instalaciones modernas, cerca de Penn Station y Hudson Yards. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Courtyard+by+Marriott+New+York+Manhattan%2FMidtown+West+461+W+34th+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.marriott.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
-<div><b>3. Hampton Inn Manhattan/Times Square Central</b><br><small>220 W 41st St · Camas convencionales, desayuno incluido y ubicación céntrica cerca de Times Square. Consultar habitación con dos camas.</small><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hampton+Inn+Manhattan%2FTimes+Square+Central+220+W+41st+St+New+York" target="_blank" rel="noopener">Ubicación ↗</a> · <a href="https://www.hilton.com/" target="_blank" rel="noopener">Consultar tarifas ↗</a></div>
-<small class="muted">25–26 dic. 2026 · Dos adultos · Presupuesto objetivo: $4,000–6,500 MXN por habitación, incluyendo impuestos y cargos. Tarifas y disponibilidad no confirmadas; en Navidad pueden superar el presupuesto.</small></div>
+      <div class="card pad">
+        <div class="ptitle"><span>🗽 Hotel NYC</span><span>✓ Reservado</span></div>
+        <h3 style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Garden+Inn+New+York+West+35th+Street+63+W+35th+St" target="_blank" rel="noopener">Hilton Garden Inn New York/West 35th Street</a></h3>
+        <p class="muted" style="margin:0;font-size:14px">63 W 35th St, Manhattan · 25–26 dic. 2026 · Una noche, dos adultos. Cerca de Macy’s, Empire State y Penn Station. Horarios de entrada y salida, tipo de habitación y tarifa: consultar reservación.</p>
       </div>
     </div>
 
@@ -361,6 +357,7 @@ const P={
   love:{n:'LOVE Park',ll:[39.9541,-75.1653],w:'LOVE_Park',q:'LOVE Park'},
   linc:{n:'Lincoln Financial Field',ll:[39.9008,-75.1675],w:'Lincoln_Financial_Field',q:'Lincoln Financial Field'},
   moynihan:{n:'Moynihan Train Hall',ll:[40.7527,-73.9977],w:'Moynihan_Train_Hall',q:'Moynihan Train Hall'},
+  nyhotel:{n:'Hilton Garden Inn New York/West 35th Street',ll:[40.7503,-73.9867],w:'Herald_Square',q:'Hilton Garden Inn New York West 35th Street 63 W 35th St'},
   cpark:{n:'Central Park',ll:[40.7648,-73.9741],w:'Central_Park',q:'Central Park South'},
   fifth:{n:'Quinta Avenida',ll:[40.7616,-73.9746],w:'Fifth_Avenue',q:'Fifth Avenue New York'},
   stpat:{n:'Catedral de San Patricio',ll:[40.7585,-73.9760],w:"St._Patrick's_Cathedral_(Manhattan)",q:'St Patrick’s Cathedral New York'},
@@ -398,13 +395,13 @@ const DAYS=[
   tip:'Nochebuena en el estadio: lleva ropa térmica y revisa la política de bolsas antes de salir.',
   stops:['hotel','linc'],
   items:[['09:30','Desayuno'],['12:00','Souvenirs'],['13:30','Comida'],['14:30','Descanso y ropa térmica'],['15:30','Salida al estadio','hotel'],['16:30','Tailgating','linc'],['18:30','Entrada'],['20:15','Partido','linc'],['00:00','Regreso aproximado']]},
- {id:'d25',n:25,dow:'Viernes',city:'Nueva York',ic:'🎄',title:'Navidad en Manhattan',hero:'Rockefeller_Center_Christmas_Tree',night:'Manhattan',
+ {id:'d25',n:25,dow:'Viernes',city:'Nueva York',ic:'🎄',title:'Navidad en Manhattan',hero:'Rockefeller_Center_Christmas_Tree',night:'Hilton Garden Inn · Manhattan',
   tip:'El 25 puede haber cierres u horarios reducidos: confirma la cena con anticipación.',
-  stops:['moynihan','cpark','fifth','stpat','rock','times'],
-  items:[['08:00','Desayuno y mochila'],['09:00','Tren a Nueva York'],['10:30','Llegada','moynihan'],['11:00','Dejar mochila en hotel'],['11:30','Central Park','cpark'],['13:00','Quinta Avenida','fifth'],['14:30','Catedral de San Patricio','stpat'],['15:30','Check-in'],['16:15','Paseo libre por Midtown'],['18:00','Rockefeller Center','rock'],['19:30','Cena navideña'],['21:00','Times Square','times']]},
+  stops:['moynihan','nyhotel','cpark','fifth','stpat','nyhotel','rock','times','nyhotel'],
+  items:[['08:00','Desayuno y mochila'],['09:00','Tren a Nueva York'],['10:30','Llegada','moynihan'],['11:00','Dejar mochila en Hilton Garden Inn (confirmar guarda equipaje)','nyhotel'],['11:30','Central Park','cpark'],['13:00','Quinta Avenida','fifth'],['14:30','Catedral de San Patricio','stpat'],['15:30','Check-in estimado en Hilton Garden Inn','nyhotel'],['16:15','Paseo libre por Midtown'],['18:00','Rockefeller Center','rock'],['19:30','Cena navideña'],['21:00','Times Square','times'],['22:30','Regreso al Hilton Garden Inn','nyhotel']]},
  {id:'d26',n:26,dow:'Sábado',city:'Nueva York',ic:'🌉',title:'Brooklyn y Downtown',hero:'Brooklyn_Bridge',night:'Philadelphia',
-  stops:['dumbo','bbridge','m911','wallst','soho','gct','bryant','moynihan'],
-  items:[['08:00','Desayuno y check-out'],['09:30','DUMBO','dumbo'],['10:30','Brooklyn Bridge','bbridge'],['11:30','Memorial 9/11 y Oculus','m911'],['12:30','Wall Street','wallst'],['13:30','Comida'],['14:30','SoHo','soho'],['16:30','Grand Central','gct'],['17:15','Bryant Park','bryant'],['18:30','Recoger mochila'],['19:30','Tren a Philadelphia','moynihan'],['21:30','Hotel']]},
+  stops:['nyhotel','dumbo','bbridge','m911','wallst','soho','gct','bryant','nyhotel','moynihan'],
+  items:[['08:00','Desayuno y check-out del Hilton Garden Inn','nyhotel'],['09:30','DUMBO','dumbo'],['10:30','Brooklyn Bridge','bbridge'],['11:30','Memorial 9/11 y Oculus','m911'],['12:30','Wall Street','wallst'],['13:30','Comida'],['14:30','SoHo','soho'],['16:30','Grand Central','gct'],['17:15','Bryant Park','bryant'],['18:30','Recoger mochila en Hilton Garden Inn','nyhotel'],['19:30','Tren a Philadelphia','moynihan'],['21:30','Hotel']]},
  {id:'d27',n:27,dow:'Domingo',city:'Baltimore',ic:'🏈',title:'Ravens vs. Browns',hero:'M&T_Bank_Stadium',night:'Philadelphia',
   stops:['balpenn','inner','mtbank'],
   items:[['06:45','Desayuno'],['07:30','Tren'],['09:00','Llegada','balpenn'],['09:30','Inner Harbor','inner'],['11:00','Estadio','mtbank'],['13:00','Partido','mtbank'],['16:30','Salida estimada'],['17:00','Cena'],['19:00','Tren de regreso','balpenn'],['20:30','Llegada']]},
@@ -427,7 +424,7 @@ const TRAINS=[['23 dic.','PHL','WAS','06:45'],['23 dic.','WAS','PHL','18:30'],['
 
 
 
-const BUDGET=[['Hotel NYC',300],['Trenes',400],['Comidas',700],['Atracciones',150],['Transporte local',150]];
+const BUDGET=[['Hotel NYC (reservado; importe estimado)',300],['Trenes',400],['Comidas',700],['Atracciones',150],['Transporte local',150]];
 
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
